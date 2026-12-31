@@ -112,6 +112,14 @@ ported x64 runtime, original Word data structures and command tables, process
 startup, and automated UI workflows including typing, selection, formatting,
 dialogs, and saving.
 
+On Linux (cross-compiled build; tests run through Wine):
+
+```bash
+cd src
+cmake --build --preset linux-x64-debug
+ctest --test-dir ../out-linux --output-on-failure
+```
+
 ## Project layout
 
 | Path | Purpose |
@@ -123,6 +131,7 @@ dialogs, and saving.
 | `src/port/tools/` | Native replacements for historical build-time tools |
 | `src/cmake/` | Resource and source-generation helpers |
 | `out/` | CMake cache and generated Visual Studio solution |
+| `out-linux/` | CMake cache for the Linux/MinGW-w64 cross-compile |
 | `build/` | Intermediate tools, tests, probes, PDBs, and diagnostics |
 | `bin/` | Final executable and runtime files |
 
